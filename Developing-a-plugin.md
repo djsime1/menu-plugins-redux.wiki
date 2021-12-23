@@ -1,0 +1,71 @@
+# Start here
+Thanks for checking out MPR! Use these docs to develop your own Menu Plugin.
+### ⚠ _NOTE: These specs are prone to change until a 1.0 release of MPR!_ ⚠
+
+# Updating a legacy plugin
+All plugins that worked with the legacy Menu Plugins repo should work just the same here with zero modifications. However, you can upgrade your plugin to benefit from the extra features brought along by MPR. Redux plugins require a manifest and optionally a config. Besides that, you'll need to replace some `menup` library calls with their new counterparts.
+
+# The manifest & Config
+All redux plugins need to define a manifest in order to be recognized as a valid redux plugin. Furthermore, you can define a config with various types of input such as check-boxes, numbers, ranges, strings, and combos.  
+The first functional call of your plugin needs to be `menup(MANIFEST_TABLE)`. This will return a table containing the menup library.  
+An example of everything detailed in this document can be found at the end. You can also look at the included plugins for more examples.
+
+## Manifest
+A plugin manifest is a table containing general information about the plugin, as well as an optional config table which will be outlined later. 
+- `id`: A unique ID to represent the plugin. Should be in the format of "author.plugin", example: "djsime1.pling"
+- `author`: Your name. This does NOT have to match what you wrote in the ID.
+- `name`: The name of the plugin. Once again, this does NOT have to match the ID.
+- `description`: A description of what the plugin does. This can be authored with Markdown!
+- `version`: A version string. Currently, this isn't used for anything except to inform the user.
+- `config`: An OPTIONAL table containing your plugin's configuration. Read more below.
+
+## Config
+The config contains a list of options displayed alongside your plugin's entry in the manager window. This table is optional, and if not supplied, then the config tab will be disabled for your plugin. Think of this table as a skeleton for your configuration, which declares the name, type, and default for each config option. Details on accessing these options will be defined in a later wiki page.  
+The format of the config table goes as such: `id = {name, type, default/argument, helper-text}`
+
+### ID
+The ID of the option is how you'll get it's value later. Within the list of options, this key is used to visually sort the option alphabetically.
+### Name
+This is the name shown to the user alongside the input. The name should be kept short, as further helper text can be defined that is displayed upon hovering over the option.
+### Type
+The input type of the option, which is one of the following:
+- `bool`: A simple check-box.
+- `int`: A integer with no limits. (Decimals are cut off)
+- `float`: A float with no limits. (Integer with decimals)
+- `range`: A float constrained between two numbers.
+- `string`: A string with no length limit.
+- `select`: A drop-down box containing a set of predefined items. (Only one can be selected)
+### Default / Argument
+For bool, int, float, and string types, this is the default value.  
+For other types, it is a table containing the following:
+- range: `{min, max, default}`
+- select: `{"item1", "item2", "item3..."}` (An empty string can be used to insert a separator line)
+### Helper text
+This optional string is displayed whenever the user hovers over the option.
+
+## Example
+```lua
+local CONFIG = {
+    somebool = {"Example bool", "bool", true, "Example description"},
+    someint = {"Example int", "int", 10},
+    somefloat = {"Example float", "float", 420.69, "nice"},
+    somerange = {"Example range", "range", {0, 100, 50}}, -- min max default
+    somestr = {"Example string", "string", "Bazinga!"}, -- default is also placeholder
+    somesel = {"Example select", "select", {"Apple", "pear", "banana","","socially distanced banana"}} -- first item is default, empty string for spacer.
+}
+
+local MANIFEST = {
+    id = "djsime1.example",
+    author = "djsime1",
+    name = "Manifest & Config example",
+    description = "_This is the description of your plugin, **which can be formatted using Markdown**._",
+    version = "1.0",
+    config = CONFIG
+}
+
+-- The following MUST be the first functional call of your plugin!!
+
+local menup = menup(MANIFEST) 
+
+-- The rest of your plugin goes after here.
+```
