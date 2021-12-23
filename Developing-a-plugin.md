@@ -7,7 +7,7 @@ All plugins that worked with the legacy Menu Plugins repo should work just the s
 
 # The manifest & Config
 All redux plugins need to define a manifest in order to be recognized as a valid redux plugin. Furthermore, you can define a config with various types of input such as check-boxes, numbers, ranges, strings, and combos.  
-The first functional call of your plugin needs to be `menup(MANIFEST_TABLE)`. This will return a table containing the menup library.  
+The first functional call of your plugin needs to be `menup(MANIFEST_TABLE)`.
 An example of everything detailed in this document can be found at the end. You can also look at the included plugins for more examples.
 
 ## Manifest
@@ -65,7 +65,7 @@ local MANIFEST = {
 
 -- The following MUST be the first functional call of your plugin!!
 
-local menup = menup(MANIFEST) 
+menup(MANIFEST)
 
 -- The rest of your plugin goes after here.
 ```
