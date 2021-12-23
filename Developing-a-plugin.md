@@ -43,7 +43,10 @@ For other types, it is a table containing the following:
 ### Helper text
 This optional string is displayed whenever the user hovers over the option.
 
-## Example
+# Unload function
+If your plugin needs to do revert a change upon being disabled/unloaded, return a function that does so at the end. This is not required, however it should be used to clean up any hooks or replace any overridden functions. If none is specified, then MPR will attempt to automatically remove any hooks created within the plugin. An example can be found below.
+
+# Example
 ```lua
 local CONFIG = {
     somebool = {"Example bool", "bool", true, "Example description"},
@@ -68,4 +71,10 @@ local MANIFEST = {
 menup(MANIFEST)
 
 -- The rest of your plugin goes after here.
+-- If your plugin needs to do revert a change upon being disabled/unloaded, return a function.
+-- This is not required, however it should be used to clean up any hooks or replace any overridden functions.
+
+return function()
+   hook.Remove("DrawOverlay", "ExampleHookName")
+end
 ```
