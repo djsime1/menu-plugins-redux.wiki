@@ -1,16 +1,16 @@
-# ✈ Jump to section
+# ✈️ Jump to section
 - [menup.config](#menupconfg)
 - [menup.include](#menupinclude)
 - [menup.markdown](#menupmarkdown)
 - [menup.plugins](#menupplugins)
 - [menup.store](#menupstore)
 - [menup.toolbar](#menuptoolbar)  
-## ⚠ Danger zone [(don't use these)](#-stuff-you-shouldnt-use)
+## ⚠️ Danger zone [(don't use these)](#-stuff-you-shouldnt-use)
 - [menup.control](#menupcontrol)
 - [menup.db](#menupdb)
 - [menup.options](#menupoptions)
 
-# ✔ Stuff you should use
+# ✅ Stuff you should use
 The following are API's implemented by MPR for use by plugins.
 ## menup.confg
 Simple Key:Value store. Keys defined within the manifest's config can have their value easily changed by the user.
