@@ -1,10 +1,10 @@
 
 # 🎉 Start here
 Thanks for checking out MPR! Use these docs to develop your own Menu Plugin.
-### ⚠ _NOTE: These specs are prone to change until a 1.0 release of MPR!_ ⚠
+### ⚠️ _NOTE: These specs are prone to change until a 1.0 release of MPR!_ ⚠️
 By default, all plugins are loaded from the `garrysmod/lua/menu_plugins` folder.
 
-# ⬆ Updating a legacy plugin
+# ⬆️ Updating a legacy plugin
 All plugins that worked with the legacy Menu Plugins repo should work just the same here with zero modifications. However, you can upgrade your plugin to benefit from the extra features brought along by MPR. Redux plugins require a manifest and optionally a config. Besides that, you'll need to replace some `menup` library calls with their new counterparts.
 
 # 📝 The manifest & Config
@@ -21,7 +21,7 @@ A plugin manifest is a table containing general information about the plugin, as
 - `version`: A version string. Currently, this isn't used for anything except to inform the user.
 - `config`: An OPTIONAL table containing your plugin's configuration. Read more below.
 
-## ⚙ Config
+## ⚙️ Config
 The config contains a list of options displayed alongside your plugin's entry in the manager window. This table is optional, and if not supplied, then the config tab will be disabled for your plugin. Think of this table as a skeleton for your configuration, which declares the name, type, and default for each config option. Details on accessing these options will be defined in a later wiki page.  
 The format of the config table goes as such: `id = {name, type, default/argument, helper-text}`
 
@@ -45,7 +45,7 @@ For other types, it is a table containing the following:
 ### Helper text
 This optional string is displayed whenever the user hovers over the option.
 
-# ↩ Unload function
+# ↩️ Unload function
 If your plugin needs to do revert a change upon being disabled/unloaded, return a function that does so at the end. This is not required, however it should be used to clean up any hooks or replace any overridden functions. If none is specified, then ***MPR will attempt to automatically remove any hooks created within the plugin.*** An example can be found below.
 
 # 💡 Example
