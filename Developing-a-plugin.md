@@ -1,25 +1,27 @@
-# Start here
+
+# 🎉 Start here
 Thanks for checking out MPR! Use these docs to develop your own Menu Plugin.
 ### ⚠ _NOTE: These specs are prone to change until a 1.0 release of MPR!_ ⚠
+By default, all plugins are loaded from the `garrysmod/lua/menu_plugins` folder.
 
-# Updating a legacy plugin
+# ⬆ Updating a legacy plugin
 All plugins that worked with the legacy Menu Plugins repo should work just the same here with zero modifications. However, you can upgrade your plugin to benefit from the extra features brought along by MPR. Redux plugins require a manifest and optionally a config. Besides that, you'll need to replace some `menup` library calls with their new counterparts.
 
-# The manifest & Config
+# 📝 The manifest & Config
 All redux plugins need to define a manifest in order to be recognized as a valid redux plugin. Furthermore, you can define a config with various types of input such as check-boxes, numbers, ranges, strings, and combos.  
-The first functional call of your plugin needs to be `menup(MANIFEST_TABLE)`.
+*The first functional call of your plugin needs to be `menup(MANIFEST_TABLE)`!*
 An example of everything detailed in this document can be found at the end. You can also look at the included plugins for more examples.
 
-## Manifest
+## 📜 Manifest
 A plugin manifest is a table containing general information about the plugin, as well as an optional config table which will be outlined later. 
-- `id`: A unique ID to represent the plugin. Should be in the format of "author.plugin", example: "djsime1.pling"
+- `id`: A unique ID to represent the plugin. **Should be in the format of "author.plugin", example: "djsime1.pling"**
 - `author`: Your name. This does NOT have to match what you wrote in the ID.
 - `name`: The name of the plugin. Once again, this does NOT have to match the ID.
 - `description`: A description of what the plugin does. This can be authored with Markdown!
 - `version`: A version string. Currently, this isn't used for anything except to inform the user.
 - `config`: An OPTIONAL table containing your plugin's configuration. Read more below.
 
-## Config
+## ⚙ Config
 The config contains a list of options displayed alongside your plugin's entry in the manager window. This table is optional, and if not supplied, then the config tab will be disabled for your plugin. Think of this table as a skeleton for your configuration, which declares the name, type, and default for each config option. Details on accessing these options will be defined in a later wiki page.  
 The format of the config table goes as such: `id = {name, type, default/argument, helper-text}`
 
@@ -43,10 +45,10 @@ For other types, it is a table containing the following:
 ### Helper text
 This optional string is displayed whenever the user hovers over the option.
 
-# Unload function
-If your plugin needs to do revert a change upon being disabled/unloaded, return a function that does so at the end. This is not required, however it should be used to clean up any hooks or replace any overridden functions. If none is specified, then MPR will attempt to automatically remove any hooks created within the plugin. An example can be found below.
+# ↩ Unload function
+If your plugin needs to do revert a change upon being disabled/unloaded, return a function that does so at the end. This is not required, however it should be used to clean up any hooks or replace any overridden functions. If none is specified, then ***MPR will attempt to automatically remove any hooks created within the plugin.*** An example can be found below.
 
-# Example
+# 💡 Example
 ```lua
 local CONFIG = {
     somebool = {"Example bool", "bool", true, "Example description"},
@@ -78,3 +80,8 @@ return function()
    hook.Remove("DrawOverlay", "ExampleHookName")
 end
 ```
+
+# 👉 Next steps
+Now that you know the foundation of a plugin, you may benefit from the features provided by MPR. Here are some links to extra resources:
+- [menup Library documentation](https://github.com/djsime1/menu-plugins-redux/wiki/menup-API)
+- Custom hooks (WIP)
