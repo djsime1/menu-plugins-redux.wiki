@@ -129,16 +129,16 @@ _**Returns** matching results_
 - value: Value to store in the key
 
 ## menup.options
-Here to make legacy plugins work, _**you should use [menup.config](#menupconfig) instead of this.**_ All keys are automatically prefixed with `legacy.`
+Here to make legacy plugins work, _**you should use [menup.config](#menupconfig) instead of this.**_ All ID's are automatically prefixed with `legacy.`
 
 ### `menup.options.addOption(id, key, default)`
 Same as menup.options.setOption if key doesn't exist.
 
 ### `menup.options.getOption(id, key, default)`
-Same as menup.config.get, but key is prefixed with `legacy.`
+Same as menup.config.get, but the ID is prefixed with `legacy.`
 
 ### `menup.options.getTable()`
 ONLY returns configs of legacy plugins.
 
 ### `menup.options.setOption(id, key, value)`
-Same as menup.config.set, but key is prefixed with `legacy.`
+Same as menup.config.set, but the ID is prefixed with `legacy.`
