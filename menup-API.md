@@ -1,0 +1,142 @@
+# Jump to section
+- [menup.config](#menupconfg)
+- [menup.include](#menupinclude)
+- [menup.markdown](#menupmarkdown)
+- [menup.plugins](#menupplugins)
+- [menup.store](#menupstore)
+- [menup.toolbar](#menuptoolbar)  
+## Danger zone [(don't use these)](#stuff-you-shouldnt-use)
+- [menup.control](#menupcontrol)
+- [menup.db](#menupdb)
+- [menup.options](#menupoptions)
+
+# Stuff you should use
+The following are API's implemented by MPR for use by plugins.
+## menup.confg
+Simple Key:Value store. Keys defined within the manifest's config can have their value easily changed by the user.
+
+### `menup.config.get(id, key, default)`
+- id: Plugin ID containing the config value
+- key: Key of the option
+- default: Optional default to return should the result be nil  
+Returns value, default, or nil.
+
+### `menup.config.set(id, key, value)`
+- id: Plugin ID to set the config value
+- key: Key of the option (Doesn't have to be declared in manifest)
+- value: Value of the option
+
+## menup.include
+You should use this when including another file from the plugin directory.
+
+### `menup.include(path)`
+Same as `include("menu_plugins/" .. path)`, but you should use this instead.  
+Returns whatever the include call would.
+
+## menup.markdown
+Render markdown to HTML using the bundled [markdown.lua library](https://github.com/mpeterv/markdown).
+
+### `menup.markdown(md)`
+- md: The markdown document to format into HTML  
+Returns raw HTML.
+
+## menup.store
+A string that should be used to store non-Key:Value data. This should be used instead of writing to a file.
+
+### `menup.store.get(id, default)`
+- id: Plugin ID to get the datastore string from.
+- default: Value to return should the store be false-ey  
+Returns store, default, or nil.
+
+### `menup.store.set(id, str)`
+- id: Plugin ID to set the datastore string.
+- str: The actual string to store.
+
+## menup.plugins
+No functions, but instead a table containing all loaded plugins, their manifest, and then some. You should use this to get info about other plugins. You SHOULD NOT modify anything in this table. Instead, use the menup.control functions.  
+The following keys (may or may not) exist under each plugin ID table:
+- `author`: From manifest
+- `config`: From manifest
+- `description`: From manifest
+- `enabled`: Boolean, self explanatory.
+- `file`: Name of the it was loaded from.
+- `func`: The function that loads the plugin. Don't call this directly!
+- `id`: From manifest
+- `legacy`: Boolean, true if the plugin is legacy/doesn't have a manifest.
+- `name`: From manifest
+- `undo`: The unload function. Don't call this directly!
+- `version`: From manifest
+
+## menup.toolbar
+A generic toolbar, intended to provide easier access to plugin functions/GUI's.  
+_Feature is still WIP, no documentation yet._
+
+# Stuff you shouldn't use
+The following are functions you shouldn't use, either because they are for internal use or may change in the future.  
+These are documented for the sake of clarity.
+
+## menup.control
+Functions for managing plugins
+
+### `menup.control.disable(id, save)`
+- id: Plugin ID to disable
+- save: Whether or not this should apply for future game restarts. Default true.
+
+### `menup.control.enable(id, save)`
+- id: Plugin ID to enable
+- save: Whether or not this should apply for future game restarts. Default true.
+
+### `menup.control.load(source, name)`
+- source: Either a file path, or a function.
+- name: Necessary when source is a function.  
+This loads & registers a plugin, but does not run it.  
+Returns extended manifest, same format as under menup.plugins table; read above.
+
+### `menup.control.run(id)`
+- id: ID of the plugin to run.  
+You should take a look at menup.control.enable instead of this.  
+Returns true if successful (no errors), else false (pcall)
+
+### `menup.control.shouldload(id, enabled)`
+- id: ID of the plugin to set the default state
+- enabled: True/false, dictates if the plugin should run on game open.
+
+### `menup.control.undo(id)`
+- id: ID of the plugin to run the unload function for.  
+You should take a look at menup.control.disable instead of this.  
+Returns true/false depending on success (no errors)
+
+## menup.db
+Functions for interfacing with the database table used by MPR. Specifically, the menup_redux table within the mn.db file.  
+You should use menup.config/store instead of these!
+
+### `menup.db.del(key)`
+- key: Key to delete from the database
+
+### `menup.db.get(key, default)`
+- key: Key to get from the database
+- default: Value to return should there be no value stored.  
+Returns value, default, or nil. (Always returns nil if key was deleted less than a second ago)
+
+### `menup.db.list(query)`
+- key: SQL Query, checked with LIKE keyword.  
+Returns matching results
+
+### `menup.db.set(key, value)`
+- key: Key to set the value of
+- value: Value to store in the key
+
+## menup.options
+Here to make legacy plugins work, you should use menup.config instead of this. All keys are prefixed with `legacy.`
+
+### `menup.options.addOption(id, key, default)`
+Same as menup.options.setOption if key doesn't exist.
+
+### `menup.options.getOption(id, key, default)`
+Same as menup.config.get, but key is prefixed with `legacy.`
+
+### `menup.options.getTable()`
+ONLY returns configs of legacy plugins.
+
+### `menup.options.setOption(id, key, value)`
+Same as menup.config.set, but key is prefixed with `legacy.`
