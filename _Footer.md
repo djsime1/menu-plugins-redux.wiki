@@ -1,1 +1,1 @@
-🧠 Fun fact: You can [contribute to this wiki](./_edit)! `::` [🔝 Back to top](#start-of-content)
+[🔝 Back to top](#start-of-content)
