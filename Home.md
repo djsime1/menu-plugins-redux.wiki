@@ -10,5 +10,5 @@
 ✅ Existing plugins for the classic system _(Referred to as Legacy Plugins)_ are fully compatible with MPR.  
 🤓 Currently, this wiki serves provide MPR documentation for plugin developers, which can be accessed with the sidebar.
 <table><tr><td>
-  <h3>📥 For users, installation instructions can be found <a href="https://github.com/djsime1/menu-plugins-redux/blob/dev/README.md#installation">by clicking here</a>.</h3>
+  <h3>📥 For users, installation instructions can be found <a href="https://github.com/djsime1/menu-plugins-redux/blob/dev/README.md#-installation">by clicking here</a>.</h3>
 </td></tr></table>
