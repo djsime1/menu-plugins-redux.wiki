@@ -33,7 +33,9 @@ A generic pop-up menu containing some buttons, intended to provide easier access
 - id: Key of the entry. This is used to sort the list alphabetically
 - text: Text displayed on the button
 - callback: Function called when button is clicked
-- icon: Optional material path to an icon
+- icon: Optional material path to an icon  
+Note: This is (currently) not automatically removed when your plugin is disabled.  
+Consider using [menup.drawer.del](#menupdrawerdelid) within your plugin's [unload function](https://github.com/djsime1/menu-plugins-redux/wiki/Developing-a-plugin#%EF%B8%8F-unload-function).
 
 ### `menup.drawer.buttons`
 The table used to generate the pop-up menu in [menup.drawer.open](#menupdraweropenx-y).  
