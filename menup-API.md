@@ -4,7 +4,8 @@
 - [menup.include](#menupinclude)
 - [menup.markdown](#menupmarkdown)
 - [menup.plugins](#menupplugins)
-- [menup.store](#menupstore)  
+- [menup.store](#menupstore)
+- [menup.von](#menupvon)  
 ## ⚠️ Danger zone [(don't use these)](#-stuff-you-shouldnt-use)
 - [menup.control](#menupcontrol)
 - [menup.db](#menupdb)
@@ -92,6 +93,18 @@ Key is the ID of the plugin, value is a table containing the following:
 - `name`: From manifest
 - `undo`: The unload function, don't call this directly!
 - `version`: From manifest
+
+## menup.von
+Sterilize & De-sterilize tables using the bundled [vON library](https://github.com/vercas/vON). This is an alternative to using util.JSON functions.  
+The data types that can be sterilized can be found by [reading here](https://github.com/vercas/vON/blob/master/von.lua#L38:L56).
+
+### `menup.von.deserialize(str)`
+- str: The previously sterilized string.  
+_**Returns** de-sterilized table._
+
+### `menup.von.serialize(table)`
+- table: A table to sterilize into a string.  
+_**Returns** sterilized string._
 
 # ❌ Stuff you shouldn't use
 The following are functions you shouldn't use, either because they are for internal use or may change in the future.  
