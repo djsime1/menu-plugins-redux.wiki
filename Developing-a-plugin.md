@@ -46,7 +46,7 @@ For other types, it is a table containing the following:
 This optional string is displayed whenever the user hovers over the option.
 
 # ↩️ Unload function
-If your plugin needs to do revert a change upon being disabled/unloaded, return a function that does so at the end. This is not required, however it should be used to clean up any hooks or replace any overridden functions. If none is specified, then ***MPR will attempt to automatically remove any hooks created within the plugin.*** An example can be found below.
+If your plugin needs to do revert a change upon being disabled/unloaded, return a function that does so at the end. This is not required, however it should be used to clean up any hooks or replace any overridden functions. An example can be found below.
 
 # 💡 Example
 ```lua
