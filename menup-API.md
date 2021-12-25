@@ -1,10 +1,10 @@
 # ✈️ Jump to section
 - [menup.config](#menupconfg)
+- [menup.drawer](#menupdrawer)
 - [menup.include](#menupinclude)
 - [menup.markdown](#menupmarkdown)
 - [menup.plugins](#menupplugins)
-- [menup.store](#menupstore)
-- [menup.toolbar](#menuptoolbar)  
+- [menup.store](#menupstore)  
 ## ⚠️ Danger zone [(don't use these)](#-stuff-you-shouldnt-use)
 - [menup.control](#menupcontrol)
 - [menup.db](#menupdb)
@@ -26,11 +26,31 @@ _**Returns** value, default, or nil._
 - key: Key of the option (Doesn't have to be declared in manifest)
 - value: Value of the option
 
+## menup.drawer
+A generic pop-up menu containing some buttons, intended to provide easier access to plugin functions/GUI's.  
+
+### `menup.drawer.add(id, text, callback, icon)`
+- id: Key of the entry. This is used to sort the list alphabetically
+- text: Text displayed on the button
+- callback: Function called when button is clicked
+- icon: Optional material path to an icon
+
+### `menup.drawer.buttons`
+The table used to generate the pop-up menu in [menup.drawer.open](#menupdraweropenx-y).  
+Keys are the ID (from [menup.drawer.add](#menupdraweraddid-text-callback-icon)) and values are a table containing `{text, callback, icon}`.
+
+### `menup.drawer.del(id)`
+- id: Key of the entry to remove
+
+### `menup.drawer.open(x, y)`
+Opens a DermaMenu containing items [created above](#menupdraweraddid-text-callback-icon). There will always be a "Manage plugins" button at the bottom.  
+X & Y coordinates are optional. Without them, it will open on the mouse cursor.
+
 ## menup.include
 You should use this when including another file from the plugin directory.
 
 ### `menup.include(path)`
-- path: File name/path, based from garrysmod/lua/menu_plugins.  
+- path: File name/path, based from garrysmod/lua/menu_plugins  
 Same as `include("menu_plugins/" .. path)`, but you should use this instead.  
 _**Returns**  whatever the include call would._
 
@@ -42,36 +62,34 @@ Render markdown to HTML using the bundled [markdown.lua library](https://github.
 _**Returns** raw HTML._
 
 ## menup.store
-A string that should be used to store non-Key:Value data. This should be used instead of writing to a file.
+A string that should be used to store non-Key:Value data. This should be used instead of writing to a file when appropriate.  
+I'm not your dad, but **I advise against writing large amounts of data here**, since it's stored in a SQLite database.
 
 ### `menup.store.get(id, default)`
-- id: Plugin ID to get the datastore string from.
+- id: Plugin ID to get the datastore string from
 - default: Value to return should the store be false-ey  
 _**Returns** store, default, or nil._
 
 ### `menup.store.set(id, str)`
-- id: Plugin ID to set the datastore string.
-- str: The actual string to store.
+- id: Plugin ID to set the datastore string
+- str: The actual string to store
 
 ## menup.plugins
-No functions, but instead a table containing all loaded plugins, their manifest, and then some. You should use this to get info about other plugins.  
-**You SHOULD NOT modify anything in this table.** Instead, use the [menup.control](#menupcontrol) functions.  
-The following keys (may or may not) exist under each plugin ID table:
+A table containing all loaded plugins, their manifest, and then some. You should use this to get info about other plugins.  
+**Note:** Legacy plugin ID's are `legacy.filename` without the file's extension.  
+_**You SHOULD NOT modify anything in this table.**_ Instead, use the [menup.control](#menupcontrol) functions.  
+Key is the ID of the plugin, value is a table containing the following:
 - `author`: From manifest
 - `config`: From manifest
 - `description`: From manifest
-- `enabled`: Boolean, self explanatory.
-- `file`: Name of the it was loaded from.
-- `func`: The function that loads the plugin. Don't call this directly!
+- `enabled`: Boolean, self explanatory
+- `file`: Name of the it was loaded from
+- `func`: The function that loads the plugin, don't call this directly!
 - `id`: From manifest
-- `legacy`: Boolean, true if the plugin is legacy/doesn't have a manifest.
+- `legacy`: Boolean, true if the plugin is legacy/doesn't have a manifest
 - `name`: From manifest
-- `undo`: The unload function. Don't call this directly!
+- `undo`: The unload function, don't call this directly!
 - `version`: From manifest
-
-## menup.toolbar
-A generic toolbar, intended to provide easier access to plugin functions/GUI's.  
-_Feature is still WIP, no documentation yet._
 
 # ❌ Stuff you shouldn't use
 The following are functions you shouldn't use, either because they are for internal use or may change in the future.  
@@ -82,26 +100,26 @@ Functions for managing plugins
 
 ### `menup.control.disable(id, save)`
 - id: Plugin ID to disable
-- save: Whether or not this should apply for future game restarts. Default true.
+- save: Whether or not this should apply for future game restarts; Default true
 
 ### `menup.control.enable(id, save)`
 - id: Plugin ID to enable
-- save: Whether or not this should apply for future game restarts. Default true.
+- save: Whether or not this should apply for future game restarts; Default true
 
 ### `menup.control.load(source, name)`
-- source: Either a file path, or a function.
-- name: Necessary when source is a function.  
+- source: Either a file path, or a function
+- name: Necessary when source is a function  
 This loads & registers a plugin, but does not run it.  
 _**Returns** extended manifest, [same format as under menup.plugins table; read above](#menupplugins)._
 
 ### `menup.control.run(id)`
-- id: ID of the plugin to run.  
+- id: ID of the plugin to run  
 You should take a look at [menup.control.enable](#menupcontrolenableid-save) instead of this.  
 Returns true if successful (no errors), else false (pcall)
 
 ### `menup.control.shouldload(id, enabled)`
 - id: ID of the plugin to set the default state
-- enabled: true/false, dictates if the plugin should run on game open.
+- enabled: true/false, dictates if the plugin should run on game open
 
 ### `menup.control.undo(id)`
 - id: ID of the plugin to run the unload function for.  
@@ -117,11 +135,11 @@ _**You should really use [menup.config](#menupconfig)/[store](#menupstore) inste
 
 ### `menup.db.get(key, default)`
 - key: Key to get from the database
-- default: Value to return should there be no value stored.  
+- default: Value to return should there be no value stored  
 _**Returns** value, default, or nil. (Always returns nil if key was deleted less than a second ago)_
 
 ### `menup.db.list(query)`
-- key: SQL Query, checked with LIKE keyword.  
+- key: SQL Match string, checked with the LIKE keyword  
 _**Returns** matching results_
 
 ### `menup.db.set(key, value)`
