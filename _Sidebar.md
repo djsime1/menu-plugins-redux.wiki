@@ -1,13 +1,9 @@
-<h1>Menu Plugins <i>Redux</i></h1>
-<ul>
-  <li><a href="https://github.com/djsime1/menu-plugins-redux/wiki">Home</a></li>
-</ul>
-<h1>For users</h1>
-<ul>
-  <li><a href="https://github.com/djsime1/menu-plugins-redux/blob/dev/README.md#installation">Installation instructions</a></li>
-</ul>
-<h1>For developers</h1>
-<ul>
-  <li><a href="https://github.com/djsime1/menu-plugins-redux/wiki/Developing-a-plugin">Start here</a></li>
-  <li><a href="https://github.com/djsime1/menu-plugins-redux/wiki/menup-API">MPR API/menup Library</a></li>
-</ul>
+# Menu Plugins _Redux_
+- [🏠 Home](https://github.com/djsime1/menu-plugins-redux/wiki)
+
+# For players
+- [📥 Installation Instructions](https://github.com/djsime1/menu-plugins-redux/blob/dev/README.md#installation)
+
+# For developers
+- [👋 Start here](https://github.com/djsime1/menu-plugins-redux/wiki/Developing-a-plugin)
+- [📝 MPR API/menup Library](https://github.com/djsime1/menu-plugins-redux/wiki/menup-API)
