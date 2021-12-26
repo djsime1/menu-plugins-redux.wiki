@@ -1,6 +1,7 @@
 # ✈️ Jump to section
 - [ConfigApply](#configapply---id)
 - [ConfigChange](#configchange---id-key-value-old)
+- [MenuVGUIReady](#menuvguiready)
 - [PluginDisabled](#plugindisabled---manifest)
 - [PluginEnabled](#pluginenabled---manifest)
 - [PluginLoaded](#pluginloaded---manifest)
@@ -23,6 +24,9 @@ Fired whenever any config value on a plugin is changed, by both user input and [
 - key: Key of the changed option
 - value: New value
 - old: Old value
+
+## `MenuVGUIReady`
+Fired once on the first DrawOverlay hook, ported for legacy plugins.
 
 ## `PluginDisabled` - (manifest)
 Fired after the manifest's enabled is set to false, but before the unload function is run.
