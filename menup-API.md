@@ -115,11 +115,13 @@ Functions for managing plugins
 
 ### `menup.control.disable(id, save)`
 - id: Plugin ID to disable
-- save: Whether or not this should apply for future game restarts; Default true
+- save: Whether or not this should apply for future game restarts; Default true  
+_**Returns** true if successful (no errors), else false (pcall)_
 
 ### `menup.control.enable(id, save)`
 - id: Plugin ID to enable
-- save: Whether or not this should apply for future game restarts; Default true
+- save: Whether or not this should apply for future game restarts; Default true  
+_**Returns** true if successful (no errors), else false (pcall)_
 
 ### `menup.control.load(source, name)`
 - source: Either a file path, or a function
@@ -130,7 +132,7 @@ _**Returns** extended manifest, [same format as under menup.plugins table; read 
 ### `menup.control.run(id)`
 - id: ID of the plugin to run  
 You should take a look at [menup.control.enable](#menupcontrolenableid-save) instead of this.  
-Returns true if successful (no errors), else false (pcall)
+_**Returns** true if successful (no errors), else false (pcall)_
 
 ### `menup.control.shouldload(id, enabled)`
 - id: ID of the plugin to set the default state
@@ -139,7 +141,7 @@ Returns true if successful (no errors), else false (pcall)
 ### `menup.control.undo(id)`
 - id: ID of the plugin to run the unload function for.  
 You should take a look at [menup.control.disable](#menupcontroldisableid-save) instead of this.  
-_**Returns** true/false depending on success (no errors)_
+_**Returns** true if successful (no errors), else false (pcall)_
 
 ## menup.db
 Functions for interfacing with the database table used by MPR. Specifically, the menup_redux table within the mn.db file.  
