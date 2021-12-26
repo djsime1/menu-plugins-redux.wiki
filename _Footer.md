@@ -1,1 +1,1 @@
-### [🔝 Back to top](#start-of-content)
+<h3 align="center"><a href="#start-of-content">🔝 Back to top</a></h3>
