@@ -18,7 +18,8 @@ A plugin manifest is a table containing general information about the plugin, as
 - `author`: Your name. This does NOT have to match what you wrote in the ID.
 - `name`: The name of the plugin. Once again, this does NOT have to match the ID.
 - `description`: A description of what the plugin does. This can be authored with Markdown!
-- `version`: A version string. Currently, this isn't used for anything except to inform the user.
+- `version`: A version string. Eventually this will be used to notify the user of updates via the link below.
+- `source`: A optional link to a file containing the latest version of this plugin.
 - `config`: An OPTIONAL table containing your plugin's configuration. Read more below.
 
 ## ⚙️ Config
