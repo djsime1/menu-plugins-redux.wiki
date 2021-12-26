@@ -84,4 +84,4 @@ end
 # 👉 Next steps
 Now that you know the foundation of a plugin, you may benefit from the features provided by MPR. Here are some links to extra resources:
 - [menup Library documentation](https://github.com/djsime1/menu-plugins-redux/wiki/menup-API)
-- Custom hooks (WIP)
+- [MPR Hooks](https://github.com/djsime1/menu-plugins-redux/wiki/Hooks)
