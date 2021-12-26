@@ -7,3 +7,4 @@
 # For developers
 - [👋 Start here](https://github.com/djsime1/menu-plugins-redux/wiki/Developing-a-plugin)
 - [📝 MPR API/menup Library](https://github.com/djsime1/menu-plugins-redux/wiki/menup-API)
+- [🔗 MPR Hooks](https://github.com/djsime1/menu-plugins-redux/wiki/Hooks)
