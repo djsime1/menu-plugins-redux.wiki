@@ -81,18 +81,12 @@ _**Returns** store, default, or nil._
 A table containing all loaded plugins, their manifest, and then some. You should use this to get info about other plugins.  
 **Note:** Legacy plugin ID's are `legacy.filename` without the file's extension.  
 _**You SHOULD NOT modify anything in this table.**_ Instead, use the [menup.control](#menupcontrol) functions.  
-Key is the ID of the plugin, value is a table containing the following:
-- `author`: From manifest
-- `config`: From manifest
-- `description`: From manifest
-- `enabled`: Boolean, self explanatory
-- `file`: Name of the it was loaded from
+Key is the ID of the plugin, value is a table containing the following _in addition to [the manifest laid out here](https://github.com/djsime1/menu-plugins-redux/wiki/Developing-a-plugin#-manifest)_:
+- `enabled`: Boolean, whether or not the plugin is currently enabled.
+- `file`: Name of the file it was loaded from
 - `func`: The function that loads the plugin, don't call this directly!
-- `id`: From manifest
 - `legacy`: Boolean, true if the plugin is legacy/doesn't have a manifest
-- `name`: From manifest
 - `undo`: The unload function, don't call this directly!
-- `version`: From manifest
 
 ## menup.von
 Sterilize & De-sterilize tables using the bundled [vON library](https://github.com/vercas/vON). This is an alternative to using util.JSON functions.  
@@ -127,6 +121,11 @@ _**Returns** true if successful (no errors), else false (pcall)_
 - source: Either a file path, or a function
 - name: Necessary when source is a function  
 This loads & registers a plugin, but does not run it.  
+_**Returns** extended manifest, [same format as under menup.plugins table; read above](#menupplugins)._
+
+### `menup.control.preload(function)`
+- function: A function containing the compiled plugin  
+This extracts the extended manifest without running or registering the plugin in MPR.  
 _**Returns** extended manifest, [same format as under menup.plugins table; read above](#menupplugins)._
 
 ### `menup.control.run(id)`
