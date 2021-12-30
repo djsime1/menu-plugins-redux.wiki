@@ -18,8 +18,9 @@ A plugin manifest is a table containing general information about the plugin, as
 - `author`: Your name. This does NOT have to match what you wrote in the ID.
 - `name`: The name of the plugin. Once again, this does NOT have to match the ID.
 - `description`: A description of what the plugin does. This can be authored with Markdown!
-- `version`: A version string. Eventually this will be used to notify the user of updates via the link below.
+- `version`: A version string. So long as it contains numbers (can be separated by anything) it will be used to notify the user when an update is available from the source link below.
 - `source`: A optional link to a file containing the latest version of this plugin.
+- `changelog`: An optional markdown-formatted changelog. Useless if version and source aren't provided above.
 - `config`: An OPTIONAL table containing your plugin's configuration. Read more below.
 
 ## ⚙️ Config
@@ -61,11 +62,13 @@ local CONFIG = {
 }
 
 local MANIFEST = {
-    id = "djsime1.example",
-    author = "djsime1",
+    id = "djsime1.example", -- Should (but technically doesn't have to) follow this format.
+    author = "djsime1", -- Does not have to match above.
     name = "Manifest & Config example",
     description = "_This is the description of your plugin, **which can be formatted using Markdown**._",
-    version = "1.0",
+    version = "1.0", -- Numbers can be separated by anything.
+    source = "https://example.com/my_cool_plugin.lua" -- A link to the latest version of this plugin.
+    changelog = "Added something cool, fixed some bugs, removed the dislike button."
     config = CONFIG
 }
 
