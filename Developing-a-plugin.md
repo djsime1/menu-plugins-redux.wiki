@@ -21,6 +21,8 @@ A plugin manifest is a table containing general information about the plugin, as
 - `version`: A version string. So long as it contains numbers (can be separated by anything) it will be used to notify the user when an update is available from the source link below.
 - `source`: A optional link to a file containing the latest version of this plugin.
 - `changelog`: An optional markdown-formatted changelog. Useless if version and source aren't provided above.
+- `api`: Set this to the current major release number of MPR. _(Eg. if running v. **0**.1.6, set this to 0, or if running **1**.3.4, set this to 1.)_
+- `dependencies`: A optional table containing any plugin ID's that this plugin depends on. Warns the user if any are missing or disabled.
 - `config`: An OPTIONAL table containing your plugin's configuration. Read more below.
 
 ## ⚙️ Config
@@ -67,8 +69,10 @@ local MANIFEST = {
     name = "Manifest & Config example",
     description = "_This is the description of your plugin, **which can be formatted using Markdown**._",
     version = "1.0", -- Numbers can be separated by anything.
-    source = "https://example.com/my_cool_plugin.lua" -- A link to the latest version of this plugin.
-    changelog = "Added something cool, fixed some bugs, removed the dislike button."
+    source = "https://example.com/my_cool_plugin.lua", -- A link to the latest version of this plugin.
+    changelog = "Added something cool, fixed some bugs, removed the dislike button.", -- Can be formatted with Markdown
+    api = 0, -- Read about how to set this above.
+    dependencies = {"djsime1.example_library", "somebody.something"},
     config = CONFIG
 }
 
