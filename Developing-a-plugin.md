@@ -40,12 +40,20 @@ The input type of the option, which is one of the following:
 - `float`: A float with no limits. (Integer with decimals)
 - `range`: A float constrained between two numbers.
 - `string`: A string with no length limit.
+- `keybind`: A DBinder. (Value stores KEY enum as a number)
+- `file`: A file within a specific base directory. (Value stores relative path, append base for full path)
+- `color`: A Color with alpha. (Value stored as color)
 - `select`: A drop-down box containing a set of predefined items. (Only one can be selected)
+- `stack`: A drop-down box with True/False ticks for each item. (Multiple can be selected)
 ### Default / Argument
 For bool, int, float, and string types, this is the default value.  
 For other types, it is a table containing the following:
 - range: `{min, max, default}`
+- keybind: `number` value of KEY Enum (Must be a number, the Enum won't work)
+- file: `{base, match, default}` (Base: Root directory within GAME, Match: Filter string, same as file.Find, Default: Default file path relative to Base)
+- color: `{r, g, b, a}` (Same arguments as you would put in Color(...))
 - select: `{"item1", "item2", "item3..."}` (An empty string can be used to insert a separator line)
+- stack: `{A = boolean, B = boolean, C = boolean}` (Values appear alphabetically in config menu)
 ### Helper text
 This optional string is displayed whenever the user hovers over the option.
 
@@ -60,7 +68,13 @@ local CONFIG = {
     somefloat = {"Example float", "float", 420.69, "nice"},
     somerange = {"Example range", "range", {0, 100, 50}}, -- min max default
     somestr = {"Example string", "string", "Bazinga!"}, -- default is also placeholder
-    somesel = {"Example select", "select", {"Apple", "pear", "banana","","socially distanced banana"}} -- first item is default, empty string for spacer.
+    somebind = {"Example bind", "keybind", 67}, -- numerical value of KEY_TAB
+    somefile = {"Example file", "file", {"sound", "*", "garrysmod/content_downloaded.wav"}}, -- allows any file in the sound directory
+    somecolor = {"Example color", "color", {255, 255, 0, 128}}, -- 50% transparent yellow
+    somesel = {"Example select", "select", {"Apple", "pear", "banana","","socially distanced banana"}}, -- first item is default, empty string for spacer.
+    somestack = {"Example stack", "stack", {Apple = true, Oranges = false, Grapes = true}}
+
+    
 }
 
 local MANIFEST = {
