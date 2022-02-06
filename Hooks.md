@@ -26,7 +26,9 @@ Fired whenever any config value on a plugin is changed, by both user input and [
 - old: Old value
 
 ## `MenuVGUIReady`
-Fired once on the first DrawOverlay hook, ported for legacy plugins.
+Fired once on the first DrawOverlay hook, ported for legacy plugins.  
+When fired, this means `pnlMainMenu` exists, so long as the stock main menu is being used.  
+_(Keep in mind this is only fired once, so also check `IsValid(pnlMainMenu)` in case your plugin was enabled after the menu was loaded.)_
 
 ## `PluginDisabled` - (manifest)
 Fired after the manifest's enabled is set to false, but before the unload function is run.
