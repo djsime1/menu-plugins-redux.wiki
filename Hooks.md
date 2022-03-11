@@ -8,6 +8,7 @@
 - [PluginReset](#pluginreset---manifest)
 - [PluginRun](#pluginrun---manifest)
 - [PluginUndo](#pluginundo---manifest)
+- [ShutDown](#shutdown)
 - [UserConfigChange](#userconfigchange---id-key-value-old)
 
 # 🔗 Hooks
@@ -53,6 +54,10 @@ Fired before a plugin is executed.
 ## `PluginUndo` - (manifest)
 Fired before a plugin's unload function is run if present.
 - manifest: [Extended manifest](https://github.com/djsime1/menu-plugins-redux/wiki/menup-API#menupplugins)
+
+## `ShutDown`
+Fired one frame before the game is closed after the user clicks the "Quit" button.  
+*Returning a value WILL NOT prevent the game from closing!*
 
 ## `UserConfigChange` - (id, key, value, old)
 Fired ONLY whenever the user changes a config value, else identical to [ConfigChange](#configchange---id-key-value-old). You probably don't want to rely on this hook for refreshing your plugin if an option was changed, instead use [ConfigApply](#configapply---id). This is called before [ConfigChange](#configchange---id-key-value-old).
